@@ -25,13 +25,16 @@
 
 			$formErrors = array();
 
-			$name 		= filter_var($_POST['name'], FILTER_SANITIZE_STRING);
-			$desc 		= filter_var($_POST['description'], FILTER_SANITIZE_STRING);
-			$price 		= filter_var($_POST['price'], FILTER_SANITIZE_NUMBER_INT);
-			$country 	= filter_var($_POST['country'], FILTER_SANITIZE_STRING);
-			$status 	= filter_var($_POST['status'], FILTER_SANITIZE_NUMBER_INT);
-			$category 	= filter_var($_POST['category'], FILTER_SANITIZE_NUMBER_INT);
-			$contact 	= filter_var($_POST['contact'], FILTER_SANITIZE_STRING);
+			$formErrors = array();
+
+			$name     = htmlspecialchars(trim($_POST['name'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+			$desc     = htmlspecialchars(trim($_POST['description'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+			$price    = (float)($_POST['price'] ?? 0);
+			$country  = htmlspecialchars(trim($_POST['country'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+			$status   = (int)($_POST['status'] ?? 0);
+			$category = (int)($_POST['category'] ?? 0);
+			$contact  = htmlspecialchars(trim($_POST['contact'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
 
 			if (strlen($name) < 4) {
 
